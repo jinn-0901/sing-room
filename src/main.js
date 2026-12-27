@@ -14,7 +14,7 @@ function action(label){notice(label)}
 function showScreen(category){activeCategory=category;renderScreen()}
 function renderScreen(){
  const panel=$("#screen-list");if(!panel)return;
- const items=songs.filter(s=>{
+ const source=activeCategory==="예약곡"?queue:songs;\n const items=source.filter(s=>{
   if(activeCategory==="애창곡")return favs.includes(s.no);
   if(activeCategory==="인기곡")return ["00123","00124","00125","00126","00128","00130","00132","00135"].includes(s.no);
   if(activeCategory==="최신곡")return ["00127","00133","00134","00135"].includes(s.no);
@@ -43,6 +43,6 @@ if(b.dataset.action){const a=b.dataset.action;if(a==="예약 확인")action("예
 if(b.dataset.adjust){const [k,d]=b.dataset.adjust.split(":");const ranges={volume:[0,20],mic:[0,20],key:[-6,6],tempo:[-5,5],echo:[0,10]};const state={volume,mic,key,tempo,echo};state[k]=Math.max(ranges[k][0],Math.min(ranges[k][1],state[k]+Number(d)));({volume,mic,key,tempo,echo}={...state});update();status(k+" 설정 "+state[k])}
 if(b.dataset.nav){const n=b.dataset.nav;if(n==="back")digits=digits.slice(0,-1),update();else if(n==="enter")action("선택");else if(n==="usb")action("USB 입력을 확인합니다.");else action(n==="up"?"위로 이동":n==="down"?"아래로 이동":"오른쪽 이동")}
 if(b.dataset.mode){searchMode=b.dataset.mode;$("#search-mode").textContent=searchMode+" 선택";showScreen(searchMode==="제목"?"전체곡":searchMode==="가수"?"가수별":searchMode==="가사"?"가사 검색":"국가별")}
-if(b.dataset.char){const ch=b.dataset.char;if(ch==="지움")query=query.slice(0,-1);else if(ch==="완료")showScreen(searchMode+" 검색");else query+=ch;}
+if(b.dataset.char){const ch=b.dataset.char;if(ch==="지움")query=query.slice(0,-1);else if(ch==="완료")showScreen(searchMode+" 검색");else query+=ch;if(ch!=="완료")$("#search-mode").textContent=query||"자판 입력 후 완료";}
 });
 });
