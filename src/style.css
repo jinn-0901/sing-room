@@ -41,11 +41,28 @@ button{touch-action:manipulation}
 @media(min-width:700px){.remote-adjust-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.remote-adjust-grid .adjust-group{grid-template-columns:1fr;grid-template-rows:auto auto auto;text-align:center;padding:5px}.remote-adjust-grid .adjust-group b{grid-column:1;grid-row:1;text-align:center}.remote-adjust-grid .adjust-group button{grid-column:1}}
 @media(max-width:560px){.remote-adjust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.remote-action-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-/* Lightweight looping romance-drama scenes on the TV */
-.video-scene{transition:background 1.2s ease}
-.video-scene[data-scene="scene-night"]{background:radial-gradient(ellipse at 70% 30%,#40566c 0,#1c2a3d 38%,#080e18 78%)}
-.video-scene[data-scene="scene-blue"]{background:radial-gradient(ellipse at 25% 40%,#526b88 0,#1b2d48 42%,#080e18 82%)}
-.video-scene[data-scene="scene-warm"]{background:radial-gradient(ellipse at 65% 38%,#87604f 0,#3c2931 42%,#100d18 82%)}
-.video-scene[data-scene="scene-pink"]{background:radial-gradient(ellipse at 55% 35%,#80536b 0,#38273d 44%,#100d18 82%)}
-.video-caption,.video-sub{max-width:85%;text-align:center;line-height:1.7}
-.video-sub{font-family:inherit;font-size:clamp(11px,1.6vw,15px);letter-spacing:.5px;color:#e3dce8}
+
+/* SING ROOM original animated music-video loop */
+.video-scene{
+ position:relative;isolation:isolate;overflow:hidden;min-height:260px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:14px;background:#070b19;
+ background-image:radial-gradient(ellipse at 50% 115%,#ec4d9b66 0,transparent 42%),radial-gradient(ellipse at 12% 18%,#2f7de866 0,transparent 38%),linear-gradient(135deg,#050916,#11152d 48%,#090b19);
+}
+.video-scene:before{
+ content:"";position:absolute;inset:-40%;z-index:-1;
+ background:conic-gradient(from 0deg at 50% 50%,transparent 0 12%,#4b7bff22 18%,transparent 28% 43%,#f35caa30 52%,transparent 64% 80%,#45d9ff22 90%,transparent);
+ animation:mv-orbit 18s linear infinite;
+}
+.video-scene:after{
+ content:"";position:absolute;inset:0;z-index:-1;opacity:.6;
+ background:repeating-linear-gradient(90deg,transparent 0 7%,#a8c8ff0b 7.2% 7.5%,transparent 7.8% 14%);
+ mask-image:linear-gradient(transparent,#000 30%,#000 80%,transparent);
+ animation:mv-pan 9s ease-in-out infinite alternate;
+}
+.video-caption{font-size:clamp(25px,5vw,54px)!important;letter-spacing:.2em!important;font-weight:800;text-shadow:0 0 18px #82baff,0 0 42px #ed66bc;animation:mv-title 4s ease-in-out infinite}
+.video-sub{font-size:11px!important;letter-spacing:.24em!important;color:#d9e7ff!important;text-shadow:0 0 12px #71baff}
+@keyframes mv-orbit{to{transform:rotate(360deg) scale(1.08)}}
+@keyframes mv-pan{from{transform:translateX(-5%) scale(1)}to{transform:translateX(5%) scale(1.08)}}
+@keyframes mv-title{0%,100%{opacity:.82;filter:brightness(.9)}50%{opacity:1;filter:brightness(1.35)}}
+@media(prefers-reduced-motion:reduce){.video-scene:before,.video-scene:after,.video-caption{animation:none}}
