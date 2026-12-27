@@ -37,10 +37,10 @@ $("#root").innerHTML='<div class="machine"><header><div class="brand"><strong>SI
 $("#tv-notice").remove();update();
 const dramaScenes=[
  ["우리의 재생목록","비가 그친 밤, 같은 노래가 두 사람을 다시 만나게 했다.","scene-night"],
- ["서윤",""아직도 이 노래 듣네?"","scene-blue"],
- ["도현",""네가 좋아하던 노래니까."","scene-warm"],
- ["서윤",""그때는 말 못 했어. 사실 나도 기다렸다고."","scene-pink"],
- ["도현",""그럼 이번엔 같이 듣자."","scene-night"],
+ ["서윤",`"아직도 이 노래 듣네?"`,"scene-blue"],
+ ["도현",`"네가 좋아하던 노래니까."`,"scene-warm"],
+ ["서윤",`"그때는 말 못 했어. 사실 나도 기다렸다고."`,"scene-pink"],
+ ["도현",`"그럼 이번엔 같이 듣자."`,"scene-night"],
  ["우리의 재생목록","두 사람의 이야기는 이제 첫 소절을 시작했다.","scene-warm"]
 ];
 let dramaIndex=0;
