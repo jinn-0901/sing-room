@@ -14,3 +14,16 @@ nav,.display{display:none!important}.console.remote-only{display:flex!important;
 #tv-status{color:#fff!important;font-size:12px;font-weight:700;text-shadow:0 1px 3px #000;}
 .tv-notice{display:none!important}
 .screen-song button:disabled{background:#6d7887!important;border-color:#9ba6b3!important;color:#fff!important;opacity:1;cursor:default}
+
+/* Requested remote and TV search refinements */
+html,body{touch-action:pan-x pan-y;overscroll-behavior: none;-webkit-text-size-adjust:100%}
+button{touch-action:manipulation}
+.remote-number-area{grid-template-columns:minmax(0,1fr)!important}
+.remote-navpad{display:none!important}
+.digits{display:none!important}
+.remote-midkeys{grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch}
+.adjust-group{display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:4px 3px;border:1px solid #aaa;border-radius:5px;background:#d7d5cf;color:#222;text-align:center}
+.adjust-group b{font-size:10px;padding-bottom:2px}
+.adjust-group button{min-height:25px!important;font-size:13px!important;font-weight:bold!important}
+.screen-query{font-size:11px;color:#f4d879;margin-top:3px;min-height:13px;letter-spacing:1px}
+@media(max-width:560px){.remote-midkeys{grid-template-columns:repeat(3,minmax(0,1fr))!important}.adjust-group{padding:3px}}
