@@ -40,3 +40,12 @@ button{touch-action:manipulation}
 .screen-query{min-height:13px}
 @media(min-width:700px){.remote-adjust-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.remote-adjust-grid .adjust-group{grid-template-columns:1fr;grid-template-rows:auto auto auto;text-align:center;padding:5px}.remote-adjust-grid .adjust-group b{grid-column:1;grid-row:1;text-align:center}.remote-adjust-grid .adjust-group button{grid-column:1}}
 @media(max-width:560px){.remote-adjust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.remote-action-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Lightweight looping romance-drama scenes on the TV */
+.video-scene{transition:background 1.2s ease}
+.video-scene[data-scene="scene-night"]{background:radial-gradient(ellipse at 70% 30%,#40566c 0,#1c2a3d 38%,#080e18 78%)}
+.video-scene[data-scene="scene-blue"]{background:radial-gradient(ellipse at 25% 40%,#526b88 0,#1b2d48 42%,#080e18 82%)}
+.video-scene[data-scene="scene-warm"]{background:radial-gradient(ellipse at 65% 38%,#87604f 0,#3c2931 42%,#100d18 82%)}
+.video-scene[data-scene="scene-pink"]{background:radial-gradient(ellipse at 55% 35%,#80536b 0,#38273d 44%,#100d18 82%)}
+.video-caption,.video-sub{max-width:85%;text-align:center;line-height:1.7}
+.video-sub{font-family:inherit;font-size:clamp(11px,1.6vw,15px);letter-spacing:.5px;color:#e3dce8}
