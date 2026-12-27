@@ -26,7 +26,7 @@ function renderScreen(){
   if(query){const q=query.toLowerCase();const initials=v=>Array.from(v).map(ch=>{const n=ch.charCodeAt(0)-44032;return n>=0&&n<=11171?String.fromCharCode(12593+Math.floor(n/588)):ch}).join("");if(!s.no.includes(q)&&!s.title.toLowerCase().includes(q)&&!s.artist.toLowerCase().includes(q)&&!initials(s.title+" "+s.artist).includes(q))return false;}
   return true;
  });
- panel.innerHTML='<div class="screen-list-head"><div><b>'+activeCategory+'</b><div class="screen-query">'+(query?'입력: '+query:'')+'</div></div><button data-screen-close>닫기 ✕</button></div><div class="screen-list-rows">'+(items.length?items.map(s=>'<div class="screen-song"><code>'+s.no+'</code><strong>'+s.title+'</strong><span>'+s.artist+'</span><button data-screen-reserve="'+s.no+'" '+(queue.some(q=>q.no===s.no)?"disabled":"")+'>'+(queue.some(q=>q.no===s.no)?"예약됨":"예약")+'</button><button data-screen-fav="'+s.no+'">'+(favs.includes(s.no)?"★":"☆")+'</button></div>').join(""):'<div class="screen-empty">표시할 곡이 없습니다.</div>')+'</div>';
+ panel.innerHTML='<div class="screen-list-head"><div><b>'+activeCategory+'</b><div class="screen-query">'+(query?'입력: '+query:'')+'</div></div><button data-screen-close>닫기 ✕</button></div><div class="screen-list-rows">'+(items.length?items.map(s=>'<div class="screen-song"><code>'+s.no+'</code><strong>'+s.title+'</strong><span>'+s.artist+'</span><button data-screen-reserve="'+s.no+'" '+(queue.some(q=>q.no===s.no)?"disabled":"")+'>예약</button><button data-screen-fav="'+s.no+'">'+(favs.includes(s.no)?"★":"☆")+'</button></div>').join(""):'<div class="screen-empty">표시할 곡이 없습니다.</div>')+'</div>';
  panel.hidden=false;
 }
 function addDigit(n){digits=(digits+n).slice(-5);showScreen("곡 번호 검색");query=digits;renderScreen()}
@@ -46,6 +46,6 @@ if(b.dataset.action){const a=b.dataset.action;if(a==="예약 확인")action("예
 if(b.dataset.adjust){const [k,d]=b.dataset.adjust.split(":");const ranges={volume:[0,20],mic:[0,20],key:[-6,6],tempo:[-5,5],echo:[0,10]};const state={volume,mic,key,tempo,echo};state[k]=Math.max(ranges[k][0],Math.min(ranges[k][1],state[k]+Number(d)));({volume,mic,key,tempo,echo}={...state});update();status(k+" 설정 "+state[k])}
 if(b.dataset.nav){const n=b.dataset.nav;if(n==="back"){digits=digits.slice(0,-1);query=digits;renderScreen();}else if(n==="enter")action("선택");else if(n==="usb")action("USB 입력을 확인합니다.");else action(n==="up"?"위로 이동":n==="down"?"아래로 이동":"오른쪽 이동")}
 if(b.dataset.mode){searchMode=b.dataset.mode;$("#search-mode").textContent=searchMode+" 선택";showScreen(searchMode==="제목"?"전체곡":searchMode==="가수"?"가수별":searchMode==="가사"?"가사 검색":"국가별")}
-if(b.dataset.char){const ch=b.dataset.char;if(ch==="지움")query=query.slice(0,-1);else if(ch==="완료"){showScreen(searchMode+" 검색");return}else query+=ch;activeCategory=searchMode+" 검색";renderScreen();$("#search-mode").textContent=query||"검색어 입력";}
+if(b.dataset.char){const ch=b.dataset.char;if(ch==="지움")query=query.slice(0,-1);else if(ch==="완료"){renderScreen();return}else query+=ch;activeCategory=searchMode+" 검색";renderScreen();$("#search-mode").textContent=query||"검색어 입력";}
 });
 });
