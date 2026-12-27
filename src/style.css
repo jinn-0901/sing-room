@@ -27,3 +27,16 @@ button{touch-action:manipulation}
 .adjust-group button{min-height:25px!important;font-size:13px!important;font-weight:bold!important}
 .screen-query{font-size:11px;color:#f4d879;margin-top:3px;min-height:13px;letter-spacing:1px}
 @media(max-width:560px){.remote-midkeys{grid-template-columns:repeat(3,minmax(0,1fr))!important}.adjust-group{padding:3px}}
+
+/* Rebalanced middle controls: grouped vertically, without crowding the number pad. */
+.remote-midkeys{display:flex!important;flex-direction:column;gap:7px!important}
+.remote-adjust-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.remote-adjust-grid .adjust-group{display:grid;grid-template-columns:1fr 38px;grid-template-rows:auto auto;align-items:center;gap:4px 6px;padding:6px 8px}
+.remote-adjust-grid .adjust-group b{grid-column:1;grid-row:1/3;text-align:left;font-size:11px}
+.remote-adjust-grid .adjust-group button{grid-column:2;min-height:25px!important;padding:2px!important}
+.remote-action-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.remote-action-grid button{min-height:30px!important}
+.keyboard-search{display:none!important}
+.screen-query{min-height:13px}
+@media(min-width:700px){.remote-adjust-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.remote-adjust-grid .adjust-group{grid-template-columns:1fr;grid-template-rows:auto auto auto;text-align:center;padding:5px}.remote-adjust-grid .adjust-group b{grid-column:1;grid-row:1;text-align:center}.remote-adjust-grid .adjust-group button{grid-column:1}}
+@media(max-width:560px){.remote-adjust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.remote-action-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
