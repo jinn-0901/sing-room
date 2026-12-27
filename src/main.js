@@ -14,7 +14,8 @@ function action(label){notice(label)}
 function showScreen(category){activeCategory=category;renderScreen()}
 function renderScreen(){
  const panel=$("#screen-list");if(!panel)return;
- const source=activeCategory==="예약곡"?queue:songs;\n const items=source.filter(s=>{
+ const source=activeCategory==="예약곡"?queue:songs;
+ const items=source.filter(s=>{
   if(activeCategory==="애창곡")return favs.includes(s.no);
   if(activeCategory==="인기곡")return ["00123","00124","00125","00126","00128","00130","00132","00135"].includes(s.no);
   if(activeCategory==="최신곡")return ["00127","00133","00134","00135"].includes(s.no);
