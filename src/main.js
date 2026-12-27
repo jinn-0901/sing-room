@@ -35,6 +35,26 @@ const chars=["ㅂ","ㅈ","ㄷ","ㄱ","ㅅ","ㅇ","ㅁ","ㄴ","ㅊ","ㅋ","ㅌ","
 document.addEventListener("DOMContentLoaded",()=>{
 $("#root").innerHTML='<div class="machine"><header><div class="brand"><strong>SING ROOM</strong><small>DIGITAL KARAOKE SYSTEM</small></div><span class="online">● ONLINE　MUSIC SYSTEM</span></header><section class="tv"><div class="tv-head"><span id="tv-status">♪ SING ROOM MUSIC STATION　● MUSIC VIDEO</span></div><div class="tv-main"><div class="video-scene"><div class="video-caption" id="video-title">SING ROOM</div><div class="video-sub" id="video-subtitle">MUSIC VIDEO SCREEN</div></div><div class="tv-notice" id="tv-notice" hidden></div><div class="screen-list" id="screen-list" hidden></div></div><div class="tv-foot"><span>예약 <b id="queue-count">0</b>곡</span><span>반주 <b id="volume-value">10</b></span><span>마이크 <b id="mic-value">10</b></span><span>키 <b id="key-value">0</b></span></div></section><section class="console remote-only"><aside class="remote"><div class="remote-brand">SING ROOM <small>WIRELESS CONTROLLER</small></div><div class="remote-topkeys">'+funcs.map((t,i)=>'<button class="'+([0,1,2,3,4,5,6,7].includes(i)?"yellow":"")+'" data-fn="'+i+'">'+t+'</button>').join("")+'</div><div class="remote-number-area"><div class="remote-navpad"><button data-nav="up">▲</button><button data-nav="back">◀</button><button data-nav="down">▼</button><button data-nav="right">▶</button><button data-nav="enter">선택</button><button data-nav="usb">USB</button></div><div class="number-pad">'+["1","2","3","4","5","6","7","8","9","취소","0","시작"].map(n=>'<button data-number="'+n+'" class="'+(n==="시작"?"start":n==="취소"?"cancel":"")+'">'+n+'</button>').join("")+'</div></div><div class="remote-midkeys"><div class="remote-adjust-grid"><div class="adjust-group"><b>반주</b><button data-adjust="volume:1">＋</button><button data-adjust="volume:-1">－</button></div><div class="adjust-group"><b>마이크</b><button data-adjust="mic:1">＋</button><button data-adjust="mic:-1">－</button></div><div class="adjust-group"><b>음정</b><button data-adjust="key:1">＋</button><button data-adjust="key:-1">－</button></div><div class="adjust-group"><b>템포</b><button data-adjust="tempo:1">＋</button><button data-adjust="tempo:-1">－</button></div><div class="adjust-group"><b>에코</b><button data-adjust="echo:1">＋</button><button data-adjust="echo:-1">－</button></div></div><div class="remote-action-grid"><button data-action="예약 확인">예약 확인 <span id="remote-count">'+queue.length+'</span></button><button data-action="예약 취소">예약 취소</button><button data-action="전체 예약 취소">전체취소</button><button data-action="박수">박수</button><button data-action="악보표출">악보표출</button><button data-action="퍼펙트스코어">퍼펙트스코어</button><button data-action="간주점프">간주점프</button><button data-action="반복">반복</button><button data-action="일시정지">일시정지</button></div></div><div class="remote-keyboard"><div class="keyboard-head"><button data-mode="제목">제목</button><button data-mode="가수">가수</button><button data-mode="가사">가사</button><button data-mode="국가별">국가별</button></div><div class="keyboard-grid">'+chars.map(t=>'<button data-char="'+t+'">'+t+'</button>').join("")+'</div></div><div class="remote-foot">예약 <span id="remote-count-foot">'+queue.length+'</span>곡　·　SING ROOM</div></aside></section><footer class="page-foot"><span>SING ROOM · PERSONAL KARAOKE UI</span><span>KARAOKE SYSTEM</span></footer></div>';
 $("#tv-notice").remove();update();
+const dramaScenes=[
+ ["우리의 재생목록","비가 그친 밤, 같은 노래가 두 사람을 다시 만나게 했다.","scene-night"],
+ ["서윤",""아직도 이 노래 듣네?"","scene-blue"],
+ ["도현",""네가 좋아하던 노래니까."","scene-warm"],
+ ["서윤",""그때는 말 못 했어. 사실 나도 기다렸다고."","scene-pink"],
+ ["도현",""그럼 이번엔 같이 듣자."","scene-night"],
+ ["우리의 재생목록","두 사람의 이야기는 이제 첫 소절을 시작했다.","scene-warm"]
+];
+let dramaIndex=0;
+function playDramaScene(){
+ const scene=dramaScenes[dramaIndex%dramaScenes.length];
+ const title=$("#video-title"),sub=$("#video-subtitle"),visual=document.querySelector(".video-scene");
+ if(title)title.textContent=scene[0];
+ if(sub)sub.textContent=scene[1];
+ if(visual)visual.dataset.scene=scene[2];
+ dramaIndex++;
+}
+playDramaScene();
+setInterval(()=>{if(!$("#screen-list")?.hidden)return;playDramaScene()},5500);
+
 
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
 if(b.dataset.number){const n=b.dataset.number;if(n==="취소"){digits="";query="";$("#screen-list").hidden=true;update()}else if(n==="시작")play();else addDigit(n)}
