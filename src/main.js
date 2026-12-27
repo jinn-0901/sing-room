@@ -25,7 +25,7 @@ function renderScreen(){
   if(["일본곡","중국곡","종교곡","동요"].includes(activeCategory))return false;
   return true;
  });
- panel.innerHTML='<div class="screen-list-head"><b>'+activeCategory+'</b><button data-screen-close>닫기 ✕</button></div><div class="screen-list-rows">'+(items.length?items.map(s=>'<div class="screen-song"><code>'+s.no+'</code><strong>'+s.title+'</strong><span>'+s.artist+'</span><button data-screen-reserve="'+s.no+'">예약</button><button data-screen-fav="'+s.no+'">'+(favs.includes(s.no)?"★":"☆")+'</button></div>').join(""):'<div class="screen-empty">표시할 곡이 없습니다.</div>')+'</div>';
+ panel.innerHTML='<div class="screen-list-head"><b>'+activeCategory+'</b><button data-screen-close>닫기 ✕</button></div><div class="screen-list-rows">'+(items.length?items.map(s=>'<div class="screen-song"><code>'+s.no+'</code><strong>'+s.title+'</strong><span>'+s.artist+'</span><button data-screen-reserve="'+s.no+'" '+(queue.some(q=>q.no===s.no)?"disabled":"")+'>'+(queue.some(q=>q.no===s.no)?"예약됨":"예약")+'</button><button data-screen-fav="'+s.no+'">'+(favs.includes(s.no)?"★":"☆")+'</button></div>').join(""):'<div class="screen-empty">표시할 곡이 없습니다.</div>')+'</div>';
  panel.hidden=false;
 }
 function addDigit(n){digits=(digits+n).slice(-5);update()}
