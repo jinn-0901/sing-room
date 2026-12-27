@@ -26,7 +26,7 @@ function renderScreen(){
   if(query){const q=query.toLowerCase();const initials=v=>Array.from(v).map(ch=>{const n=ch.charCodeAt(0)-44032;return n>=0&&n<=11171?String.fromCharCode(12593+Math.floor(n/588)):ch}).join("");if(!s.no.includes(q)&&!s.title.toLowerCase().includes(q)&&!s.artist.toLowerCase().includes(q)&&!initials(s.title+" "+s.artist).includes(q))return false;}
   return true;
  });
- panel.innerHTML='<div class="screen-list-head"><div><b>'+activeCategory+'</b><div class="screen-query">'+(query?'입력: '+query:'')+'</div></div><button data-screen-close>닫기 ✕</button></div><div class="screen-list-rows">'+(items.length?items.map(s=>'<div class="screen-song"><code>'+s.no+'</code><strong>'+s.title+'</strong><span>'+s.artist+'</span><button data-screen-reserve="'+s.no+'" '+(queue.some(q=>q.no===s.no)?"disabled":"")+'>예약</button><button data-screen-fav="'+s.no+'">'+(favs.includes(s.no)?"★":"☆")+'</button></div>').join(""):'<div class="screen-empty">표시할 곡이 없습니다.</div>')+'</div>';
+ panel.innerHTML='<div class="screen-list-head"><div><b>'+activeCategory+'</b><div class="screen-query">'+(query?'입력: '+query:'')+'</div></div><button data-screen-close>닫기 ✕</button></div><div class="screen-list-rows">'+(items.length?items.map(s=>'<div class="screen-song"><code>'+s.no+'</code><strong>'+s.title+'</strong><span>'+s.artist+'</span><button data-screen-reserve="'+s.no+'" >예약</button><button data-screen-fav="'+s.no+'">'+(favs.includes(s.no)?"★":"☆")+'</button></div>').join(""):'<div class="screen-empty">표시할 곡이 없습니다.</div>')+'</div>';
  panel.hidden=false;
 }
 function addDigit(n){digits=(digits+n).slice(-5);showScreen("곡 번호 검색");query=digits;renderScreen()}
