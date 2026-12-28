@@ -19,7 +19,7 @@ function play(songOverride=null){
  if(!song){status("선곡할 곡이 없습니다.");return;}
  if(!song.youtubeId){status("♪ "+song.title+" · 등록된 반주 영상이 없습니다.");return;}
  const scene=$(".video-scene");
- scene.innerHTML='<iframe class="youtube-player" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(song.youtubeId)+'?autoplay=1&playsinline=1&controls=1&rel=0&enablejsapi=1" title="SING ROOM karaoke accompaniment" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+ scene.innerHTML='<iframe class="youtube-player" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(song.youtubeId)+'?autoplay=1&playsinline=1&controls=1&rel=0&enablejsapi=1" title="SING ROOM karaoke accompaniment" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><div class="video-caption" id="video-title"></div><div class="video-sub" id="video-subtitle"></div>';
  scene.classList.add("youtube-background");
  $("#video-title").textContent=song.title+" · "+song.artist;
  $("#video-subtitle").textContent="NOW PLAYING";
