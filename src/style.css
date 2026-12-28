@@ -89,3 +89,23 @@ button{touch-action:manipulation}
   border:0;
   background:#05070c;
 }
+
+
+/* Mobile remote: remove the empty left column beside the number pad. */
+.remote-number-area{
+  display:flex!important;
+  justify-content:flex-end;
+  min-height:0!important;
+}
+.number-pad{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+  width:min(100%,192px);
+  margin-left:auto;
+}
+@media(max-width:560px){
+  .remote-number-area{min-height:0!important}
+  .number-pad{width:min(100%,192px)}
+}
