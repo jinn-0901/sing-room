@@ -15,7 +15,7 @@ function renderScreen(){
  const items=source.filter(s=>{
   if(activeCategory==="애창곡")return favs.includes(s.id);
   const categoryMap={"인기곡":"인기곡","최신곡":"최신곡","댄스곡":"댄스곡","발라드":"발라드","팝송":"팝송","OST":"OST"};
-  if(categoryMap[activeCategory]&&s.category!==categoryMap[activeCategory])return false;
+  if(categoryMap[activeCategory]&&s.category!==categoryMap[activeCategory]&&s.tag!==categoryMap[activeCategory])return false;
   if(["일본곡","중국곡","종교곡","동요"].includes(activeCategory))return false;
   if(query){const q=query.toLowerCase();const initials=v=>Array.from(v).map(ch=>{const n=ch.charCodeAt(0)-44032;return n>=0&&n<=11171?String.fromCharCode(12593+Math.floor(n/588)):ch}).join("");if(!s.number.includes(q)&&!s.title.toLowerCase().includes(q)&&!s.artist.toLowerCase().includes(q)&&!initials(s.title+" "+s.artist).includes(q))return false}
   return true;
