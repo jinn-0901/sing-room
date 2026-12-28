@@ -163,3 +163,7 @@ button{touch-action:manipulation}
 }
 .screen-song{grid-template-columns:48px minmax(0,1.3fr) minmax(0,.8fr) 42px 42px 30px!important}
 @media(max-width:560px){.screen-song{grid-template-columns:40px minmax(0,1.2fr) minmax(0,.65fr) 38px 38px 25px!important;gap:3px!important}.screen-song button{padding:5px 1px!important;font-size:9px!important}}
+
+.screen-play-link{display:flex;align-items:center;justify-content:center;text-decoration:none;background:#f4d95f;border:1px solid #a58b32;border-radius:5px;color:#171717;padding:5px 3px;font-size:10px;font-weight:700;min-height:27px;touch-action:manipulation}
+.screen-play-link:active{filter:brightness(.9)}
+@media(max-width:560px){.screen-play-link{font-size:9px;padding:4px 1px;min-height:26px}}
