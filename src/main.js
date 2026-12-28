@@ -20,7 +20,7 @@ function renderScreen(){
   if(query){const q=query.toLowerCase();const initials=v=>Array.from(v).map(ch=>{const n=ch.charCodeAt(0)-44032;return n>=0&&n<=11171?String.fromCharCode(12593+Math.floor(n/588)):ch}).join("");if(!s.number.includes(q)&&!s.title.toLowerCase().includes(q)&&!s.artist.toLowerCase().includes(q)&&!initials(s.title+" "+s.artist).includes(q))return false}
   return true;
  });
- panel.innerHTML='<div class="screen-list-head"><div><b>'+activeCategory+'</b><div class="screen-query">'+(query?'입력: '+query:'')+'</div></div><button data-screen-close>닫기 ✕</button></div><div class="screen-list-rows">'+(items.length?items.map(s=>'<div class="screen-song"><code>'+s.number+'</code><strong>'+s.title+'</strong><span>'+s.artist+'</span><button data-screen-reserve="'+s.id+'">예약</button><button data-screen-fav="'+s.id+'">'+(favs.includes(s.id)?"★":"☆")+'</button></div>').join(""):'<div class="screen-empty">표시할 곡이 없습니다.</div>')+'</div>';
+ panel.innerHTML='<div class="screen-list-head"><div><b>'+activeCategory+'</b><div class="screen-query">'+(query?'입력: '+query:'곡을 누르면 바로 선곡됩니다.')+'</div></div><button data-screen-close>닫기 ✕</button></div><div class="screen-list-rows">'+(items.length?items.map(s=>'<div class="screen-song"><code>'+s.number+'</code><strong>'+s.title+'</strong><span>'+s.artist+'</span><button data-screen-play="'+s.id+'">선곡</button><button data-screen-reserve="'+s.id+'">예약</button><button data-screen-fav="'+s.id+'">'+(favs.includes(s.id)?"★":"☆")+'</button></div>').join(""):'<div class="screen-empty">표시할 곡이 없습니다.</div>')+'</div>';
  panel.hidden=false;
 }
 function addDigit(n){digits=(digits+n).slice(-5);activeCategory="곡 번호 검색";query=digits;renderScreen();status("♪ 곡 번호 "+digits)}
@@ -45,6 +45,7 @@ document.addEventListener("DOMContentLoaded",async()=>{
   if(b.dataset.number){const n=b.dataset.number;if(n==="취소"){digits="";query="";$("#screen-list").hidden=true;status("♪ 번호 입력 취소")}else if(n==="시작")play();else addDigit(n)}
   if(b.dataset.fn!==undefined){const t=funcs[+b.dataset.fn];if(t)showScreen(t)}
   if(b.hasAttribute("data-screen-close")){$("#screen-list").hidden=true;activeCategory=""}
+  if(b.dataset.screenPlay){const s=songs.find(x=>x.id===b.dataset.screenPlay);if(s){digits=s.number;play();$("#screen-list").hidden=true;activeCategory=""}}
   if(b.dataset.screenReserve){const s=songs.find(x=>x.id===b.dataset.screenReserve);if(s)reserve(s)}
   if(b.dataset.screenFav){const id=b.dataset.screenFav;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];localStorage.setItem("sr-favs",JSON.stringify(favs));renderScreen()}
   if(b.dataset.action){const a=b.dataset.action;if(a==="퍼펙트스코어"){await toggleScoring()}else if(a==="예약 확인"){showScreen("예약곡")}else if(a==="예약 취소"){if(queue.length){const s=queue.pop();persist();update();status(s.title+" 예약 취소")}else status("취소할 예약곡이 없습니다.")}else if(a==="전체 예약 취소"){queue=[];persist();update();status("예약곡 전체 취소")}else status(a+" 기능은 아직 연결되지 않았습니다.")}
