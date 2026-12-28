@@ -6,7 +6,8 @@
     "artist": "아이유",
     "category": "발라드",
     "tag": "인기곡",
-    "scoringMode": "vocal-practice"
+    "scoringMode": "vocal-practice",
+    "youtubeId": "D67jNiKLWC8"
   },
   {
     "id": "10002",
@@ -82,7 +83,8 @@
     "artist": "에일리",
     "category": "발라드",
     "tag": "OST",
-    "scoringMode": "vocal-practice"
+    "scoringMode": "vocal-practice",
+    "youtubeId": "Ps3n1d8ojb0"
   },
   {
     "id": "10010",
@@ -129,6 +131,7 @@
     "artist": "임영웅",
     "category": "발라드",
     "tag": "인기곡",
-    "scoringMode": "vocal-practice"
+    "scoringMode": "vocal-practice",
+    "youtubeId": "qENa7RaRbhM"
   }
 ]
