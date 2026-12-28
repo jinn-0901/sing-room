@@ -43,7 +43,7 @@ if(videoScene){
  videoScene.classList.add("youtube-background");
  videoScene.innerHTML='<iframe class="youtube-player" src="https://www.youtube-nocookie.com/embed/'+youtubeVideoId+'?autoplay=1&mute=1&controls=0&loop=1&playlist='+youtubeVideoId+'&playsinline=1&rel=0&modestbranding=1" title="Rainy Seoul night walk" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" loading="eager"></iframe>';
 }
-status("♪ YOUTUBE VIDEO · 음소거 재생");
+status("♪ SING ROOM · 선곡 대기 중");
 
 
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
