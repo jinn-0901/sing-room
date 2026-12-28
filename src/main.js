@@ -82,4 +82,5 @@ document.addEventListener("DOMContentLoaded",async()=>{
   if(b.hasAttribute("data-score-close"))$("#score-panel").hidden=true;
   if(b.hasAttribute("data-score-toggle"))await toggleScoring();
  });
+ window.addEventListener("message",event=>{if(event.origin!=="https://www.youtube-nocookie.com"||!seekPending)return;let data;try{data=JSON.parse(event.data)}catch{return}if(data.event==="infoDelivery"&&Number.isFinite(data.info?.currentTime)){seekPending=false;sendPlayer("seekTo",[data.info.currentTime+10,true]);}});
 });
