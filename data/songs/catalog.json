@@ -1,0 +1,128 @@
+[
+  {
+    "id": "SR001",
+    "number": "SR001",
+    "title": "밤편지",
+    "artist": "아이유",
+    "category": "발라드",
+    "tag": "인기곡",
+    "scoringMode": "vocal-practice"
+  },
+  {
+    "id": "SR002",
+    "number": "SR002",
+    "title": "좋은 날",
+    "artist": "아이유",
+    "category": "발라드",
+    "tag": "인기곡",
+    "scoringMode": "vocal-practice"
+  },
+  {
+    "id": "SR003",
+    "number": "SR003",
+    "title": "사건의 지평선",
+    "artist": "윤하",
+    "category": "발라드",
+    "tag": "인기곡",
+    "scoringMode": "vocal-practice"
+  },
+  {
+    "id": "SR004",
+    "number": "SR004",
+    "title": "Dynamite",
+    "artist": "BTS",
+    "category": "팝송",
+    "tag": "인기곡",
+    "scoringMode": "vocal-practice"
+  },
+  {
+    "id": "SR005",
+    "number": "SR005",
+    "title": "Hype Boy",
+    "artist": "NewJeans",
+    "category": "댄스곡",
+    "tag": "최신곡",
+    "scoringMode": "vocal-practice"
+  },
+  {
+    "id": "SR006",
+    "number": "SR006",
+    "title": "Ditto",
+    "artist": "NewJeans",
+    "category": "댄스곡",
+    "tag": "인기곡",
+    "scoringMode": "vocal-practice"
+  },
+  {
+    "id": "SR007",
+    "number": "SR007",
+    "title": "여행",
+    "artist": "볼빨간사춘기",
+    "category": "댄스곡",
+    "tag": "인기곡",
+    "scoringMode": "vocal-practice"
+  },
+  {
+    "id": "SR008",
+    "number": "SR008",
+    "title": "아무노래",
+    "artist": "지코",
+    "category": "댄스곡",
+    "tag": "인기곡",
+    "scoringMode": "vocal-practice"
+  },
+  {
+    "id": "SR009",
+    "number": "SR009",
+    "title": "첫눈처럼 너에게 가겠다",
+    "artist": "에일리",
+    "category": "발라드",
+    "tag": "OST",
+    "scoringMode": "vocal-practice"
+  },
+  {
+    "id": "SR010",
+    "number": "SR010",
+    "title": "벚꽃 엔딩",
+    "artist": "버스커 버스커",
+    "category": "발라드",
+    "tag": "인기곡",
+    "scoringMode": "vocal-practice"
+  },
+  {
+    "id": "SR011",
+    "number": "SR011",
+    "title": "나는 반딧불",
+    "artist": "황가람",
+    "category": "발라드",
+    "tag": "최신곡",
+    "scoringMode": "vocal-practice"
+  },
+  {
+    "id": "SR012",
+    "number": "SR012",
+    "title": "Supernova",
+    "artist": "aespa",
+    "category": "댄스곡",
+    "tag": "최신곡",
+    "scoringMode": "vocal-practice"
+  },
+  {
+    "id": "SR013",
+    "number": "SR013",
+    "title": "한 페이지가 될 수 있게",
+    "artist": "DAY6",
+    "category": "댄스곡",
+    "tag": "최신곡",
+    "scoringMode": "vocal-practice"
+  },
+  {
+    "id": "SR014",
+    "number": "SR014",
+    "title": "사랑은 늘 도망가",
+    "artist": "임영웅",
+    "category": "발라드",
+    "tag": "인기곡",
+    "scoringMode": "vocal-practice"
+  }
+]
