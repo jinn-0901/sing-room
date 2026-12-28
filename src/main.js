@@ -7,7 +7,7 @@ function persist(){localStorage.setItem("sr-queue",JSON.stringify(queue))}
 function status(msg){const el=$("#tv-status");if(el)el.textContent=msg}
 function update(){const values={"#queue-count":queue.length,"#remote-count":queue.length,"#remote-count-foot":queue.length,"#volume-value":volume,"#mic-value":mic,"#key-value":key>0?"+"+key:key,"#tempo-value":tempo>0?"+"+tempo:tempo,"#echo-value":echo};for(const [sel,v] of Object.entries(values)){const el=$(sel);if(el)el.textContent=v}}
 function reserve(song){if(!queue.some(x=>x.id===song.id)){queue.push(song);persist();update()}renderScreen();status("♪ "+song.title+" 예약완료")}
-function play(){const song=digits?songs.find(s=>s.number===digits):queue[0];if(!song){status("선곡할 곡이 없습니다.");return}$("#video-title").textContent=song.title+" · "+song.artist;$("#video-subtitle").textContent="NOW SELECTED";if(!digits){queue.shift();persist()}digits="";update();status("♪ "+song.title+" 선곡완료")}
+function play(){const song=digits?songs.find(s=>s.number===digits):queue[0];if(!song){status("선곡할 곡이 없습니다.");return}$("#video-title").textContent=song.title+" · "+song.artist;$("#video-subtitle").textContent="YOUTUBE KARAOKE SEARCH";if(!digits){queue.shift();persist()}digits="";update();const url="https://www.youtube.com/results?search_query="+encodeURIComponent(song.title+" "+song.artist+" 노래방 반주");const tab=window.open(url,"_blank");if(!tab)status("♪ "+song.title+" · 팝업 허용 후 시작을 다시 눌러주세요");else status("♪ "+song.title+" · 유튜브 반주 열기") }
 function showScreen(category){activeCategory=category;query="";renderScreen()}
 function renderScreen(){
  const panel=$("#screen-list");if(!panel)return;
