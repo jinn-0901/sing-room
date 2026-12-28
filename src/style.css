@@ -167,3 +167,11 @@ button{touch-action:manipulation}
 .screen-play-link{display:flex;align-items:center;justify-content:center;text-decoration:none;background:#f4d95f;border:1px solid #a58b32;border-radius:5px;color:#171717;padding:5px 3px;font-size:10px;font-weight:700;min-height:27px;touch-action:manipulation}
 .screen-play-link:active{filter:brightness(.9)}
 @media(max-width:560px){.screen-play-link{font-size:9px;padding:4px 1px;min-height:26px}}
+
+
+/* In-screen karaoke selection buttons */
+.screen-play-link{font-family:inherit;cursor:pointer}
+.screen-play-link:disabled{background:#747b84!important;border-color:#59616a!important;color:#e5e8eb!important;cursor:not-allowed;opacity:1}
+.video-scene.youtube-background .video-caption,.video-scene.youtube-background .video-sub{position:absolute;z-index:2;left:12px;right:12px;pointer-events:none;text-align:center}
+.video-scene.youtube-background .video-caption{top:12px;font-size:clamp(15px,3vw,24px)!important;letter-spacing:.08em!important;animation:none!important;text-shadow:0 2px 8px #000}
+.video-scene.youtube-background .video-sub{top:44px;font-size:9px!important;letter-spacing:.12em!important;text-shadow:0 2px 6px #000}
