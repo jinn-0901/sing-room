@@ -2,7 +2,7 @@ import { startPracticeScoring } from "./scoring.js";
 
 const $ = s => document.querySelector(s);
 const load = (k, fallback=[]) => { try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(fallback)); } catch { return fallback; } };
-let songs=[], queue=load("sr-queue"), favs=load("sr-favs"), digits="", volume=10, mic=10, tempo=0, searchMode="제목", query="", activeCategory="전체곡", scoreSession=null, playerPaused=false, repeat=false, currentSong=null;
+let songs=[], queue=load("sr-queue"), favs=load("sr-favs"), digits="", volume=10, mic=10, tempo=0, searchMode="제목", query="", activeCategory="전체곡", scoreSession=null, playerPaused=false, repeat=false, currentSong=null, seekPending=false;
 const funcs=["최신곡","인기곡","애창곡","댄스곡","발라드","팝송","일본곡","중국곡","가요","OST","종교곡","동요","반주곡","뮤직비디오","녹음"];
 const chars=["ㅂ","ㅈ","ㄷ","ㄱ","ㅅ","ㅇ","ㅁ","ㄴ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ","ㅏ","ㅓ","ㅗ","ㅜ","ㅡ","ㅣ","ㅐ","ㅔ","ㅑ","ㅕ","ㅛ","ㅠ","지움","완료"];
 const escapeHTML=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -46,7 +46,7 @@ function scorePanel(){return '<div id="score-panel" class="score-panel" hidden><
 async function toggleScoring(){
  const panel=$("#score-panel");panel.hidden=false;
  if(scoreSession){const result=await scoreSession.stop();scoreSession=null;$("#score-toggle").textContent="다시 측정";$("#score-message").textContent="측정 완료 · 이 기기에 결과를 저장했습니다.";$("#live-score").textContent=result.score+"점";$("#score-detail").innerHTML='<span>발성 유지 '+result.continuity+'%</span><span>음정 안정 '+result.stability+'%</span><span>음량 안정 '+result.volume+'%</span>';const history=load("sr-score-history");history.unshift({score:result.score,date:new Date().toISOString(),song:currentSong?.title||"자유 연습",...result});localStorage.setItem("sr-score-history",JSON.stringify(history.slice(0,50)));status("♪ 연습 점수 "+result.score+"점");return;}
- try{scoreSession=await startPracticeScoring(result=>{const el=$("#live-score");if(el)el.textContent=result.score+"점";});$("#score-toggle").textContent="측정 종료";$("#score-message").textContent="노래를 부른 뒤 측정 종료를 누르세요.";status("♪ 마이크 분석 중");}
+ try{scoreSession=await startPracticeScoring(result=>{const el=$("#live-score");if(el)el.textContent=result.score+"점";},mic);$("#score-toggle").textContent="측정 종료";$("#score-message").textContent="노래를 부른 뒤 측정 종료를 누르세요.";status("♪ 마이크 분석 중");}
  catch(err){$("#score-message").textContent=err.message||"마이크를 사용할 수 없습니다. 브라우저 권한을 확인해주세요." ;$("#score-toggle").textContent="다시 시도";scoreSession=null;}
 }
 function renderApp(){
@@ -72,11 +72,11 @@ document.addEventListener("DOMContentLoaded",async()=>{
    else if(a==="전체 예약 취소"){queue=[];persist();update();renderScreen();status("예약곡 전체 취소");}
    else if(a==="일시정지"){if(sendPlayer(playerPaused?"playVideo":"pauseVideo")){playerPaused=!playerPaused;status(playerPaused?"일시정지":"재생 재개");}else status("재생 중인 곡이 없습니다.");}
    else if(a==="정지"){if(sendPlayer("stopVideo")){playerPaused=true;status("재생 정지");}else status("재생 중인 곡이 없습니다.");}
-   else if(a==="10초 이동"){if(!sendPlayer("seekTo",[0,true]))status("재생 중인 곡이 없습니다.");else{sendPlayer("getCurrentTime");status("10초 이동 기능은 플레이어 준비 후 사용할 수 있습니다.");}}
-   else if(a==="다음 곡"){if(queue.length)play(queue[0]);else status("다음 예약곡이 없습니다.");}
+   else if(a==="10초 이동"){if(!sendPlayer("getCurrentTime"))status("재생 중인 곡이 없습니다.");else{seekPending=true;status("10초 이동");}}
+   else if(a==="다음 곡"){if(queue.length)play();else status("다음 예약곡이 없습니다.");}
    else if(a==="반복"){repeat=!repeat;b.textContent="반복 "+(repeat?"ON":"OFF");if(currentSong)play(currentSong);else status("반복 "+(repeat?"설정":"해제"));}
   }
-  if(b.dataset.adjust){const [k,d]=b.dataset.adjust.split(":");if(k==="volume"){volume=Math.max(0,Math.min(20,volume+Number(d)));sendPlayer("setVolume",[volume*5]);status("반주 음량 "+volume);}else if(k==="tempo"){const rates=[0.5,0.75,1,1.25,1.5,2],current=tempo+2,next=Math.max(0,Math.min(rates.length-1,current+Number(d)));tempo=next-2;sendPlayer("setPlaybackRate",[rates[next]]);status("재생 속도 "+rates[next]+"배");}else if(k==="mic"){mic=Math.max(0,Math.min(20,mic+Number(d)));status("마이크 감도 "+mic+" · 연습 점수 측정에 표시되는 설정입니다.");}update();}
+  if(b.dataset.adjust){const [k,d]=b.dataset.adjust.split(":");if(k==="volume"){volume=Math.max(0,Math.min(20,volume+Number(d)));sendPlayer("setVolume",[volume*5]);status("반주 음량 "+volume);}else if(k==="tempo"){const rates=[0.5,0.75,1,1.25,1.5,2],current=tempo+2,next=Math.max(0,Math.min(rates.length-1,current+Number(d)));tempo=next-2;sendPlayer("setPlaybackRate",[rates[next]]);status("재생 속도 "+rates[next]+"배");}else if(k==="mic"){mic=Math.max(0,Math.min(20,mic+Number(d)));status("마이크 감도 "+mic+" · 다음 측정부터 적용됩니다.");}update();}
   if(b.dataset.mode){searchMode=b.dataset.mode==="가수"?"가수":"제목";query="";digits="";activeCategory="전체곡";if(b.dataset.mode==="가사"||b.dataset.mode==="국가별")status("이 검색 방식은 곡 데이터가 준비되지 않았습니다. 제목 또는 가수 검색을 이용해주세요.");renderScreen();}
   if(b.dataset.char){const ch=b.dataset.char;if(ch==="지움")query=query.slice(0,-1);else if(ch==="완료"){renderScreen();return;}else query+=ch;digits="";activeCategory="전체곡";renderScreen();}
   if(b.hasAttribute("data-score-close"))$("#score-panel").hidden=true;
