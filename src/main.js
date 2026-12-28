@@ -7,7 +7,7 @@ function persist(){localStorage.setItem("sr-queue",JSON.stringify(queue))}
 function status(msg){const el=$("#tv-status");if(el)el.textContent=msg}
 function update(){const values={"#queue-count":queue.length,"#remote-count":queue.length,"#remote-count-foot":queue.length,"#volume-value":volume,"#mic-value":mic,"#key-value":key>0?"+"+key:key,"#tempo-value":tempo>0?"+"+tempo:tempo,"#echo-value":echo};for(const [sel,v] of Object.entries(values)){const el=$(sel);if(el)el.textContent=v}}
 function reserve(song){if(!queue.some(x=>x.id===song.id)){queue.push(song);persist();update()}renderScreen();status("♪ "+song.title+" 예약완료")}
-function play(){const song=digits?songs.find(s=>s.number.endsWith(digits)):queue[0];if(!song){status("선곡할 곡이 없습니다.");return}$("#video-title").textContent=song.title+" · "+song.artist;$("#video-subtitle").textContent="NOW SELECTED";if(!digits){queue.shift();persist()}digits="";update();status("♪ "+song.title+" 선곡완료")}
+function play(){const song=digits?songs.find(s=>s.number===digits):queue[0];if(!song){status("선곡할 곡이 없습니다.");return}$("#video-title").textContent=song.title+" · "+song.artist;$("#video-subtitle").textContent="NOW SELECTED";if(!digits){queue.shift();persist()}digits="";update();status("♪ "+song.title+" 선곡완료")}
 function showScreen(category){activeCategory=category;query="";renderScreen()}
 function renderScreen(){
  const panel=$("#screen-list");if(!panel)return;
@@ -23,7 +23,7 @@ function renderScreen(){
  panel.innerHTML='<div class="screen-list-head"><div><b>'+activeCategory+'</b><div class="screen-query">'+(query?'입력: '+query:'')+'</div></div><button data-screen-close>닫기 ✕</button></div><div class="screen-list-rows">'+(items.length?items.map(s=>'<div class="screen-song"><code>'+s.number+'</code><strong>'+s.title+'</strong><span>'+s.artist+'</span><button data-screen-reserve="'+s.id+'">예약</button><button data-screen-fav="'+s.id+'">'+(favs.includes(s.id)?"★":"☆")+'</button></div>').join(""):'<div class="screen-empty">표시할 곡이 없습니다.</div>')+'</div>';
  panel.hidden=false;
 }
-function addDigit(n){digits=(digits+n).slice(-5);showScreen("곡 번호 검색");query=digits;renderScreen()}
+function addDigit(n){digits=(digits+n).slice(-5);activeCategory="곡 번호 검색";query=digits;renderScreen();status("♪ 곡 번호 "+digits)}
 const funcs=["최신곡","인기곡","애창곡","댄스곡","발라드","팝송","일본곡","중국곡","가요","OST","종교곡","동요","반주곡","뮤직비디오","녹음"];
 const chars=["ㅂ","ㅈ","ㄷ","ㄱ","ㅅ","ㅇ","ㅁ","ㄴ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ","ㅏ","ㅓ","ㅗ","ㅜ","ㅡ","ㅣ","ㅐ","ㅔ","ㅑ","ㅕ","ㅛ","ㅠ","지움","완료"];
 function scorePanel(){return '<div id="score-panel" class="score-panel" hidden><div class="score-panel-head"><b>싱룸 보컬 연습 점수</b><button data-score-close>닫기</button></div><p id="score-message">마이크를 연결하고 시작을 눌러주세요.</p><div class="score-live"><strong id="live-score">--</strong><span>분석 중 점수</span></div><div id="score-detail" class="score-detail"></div><button id="score-toggle" data-score-toggle>마이크 채점 시작</button><small>실제 곡의 멜로디와 비교하는 공식 노래방 점수가 아닌, 음성 안정성 기반 연습 점수입니다.</small></div>'}
@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded",async()=>{
  status("♪ SING ROOM · 선곡 대기 중");
  document.addEventListener("click",async e=>{
   const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.number){const n=b.dataset.number;if(n==="취소"){digits="";query="";$("#screen-list").hidden=true}else if(n==="시작")play();else addDigit(n)}
+  if(b.dataset.number){const n=b.dataset.number;if(n==="취소"){digits="";query="";$("#screen-list").hidden=true;status("♪ 번호 입력 취소")}else if(n==="시작")play();else addDigit(n)}
   if(b.dataset.fn!==undefined){const t=funcs[+b.dataset.fn];if(t)showScreen(t)}
   if(b.hasAttribute("data-screen-close")){$("#screen-list").hidden=true;activeCategory=""}
   if(b.dataset.screenReserve){const s=songs.find(x=>x.id===b.dataset.screenReserve);if(s)reserve(s)}
