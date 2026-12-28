@@ -175,3 +175,16 @@ button{touch-action:manipulation}
 .video-scene.youtube-background .video-caption,.video-scene.youtube-background .video-sub{position:absolute;z-index:2;left:12px;right:12px;pointer-events:none;text-align:center}
 .video-scene.youtube-background .video-caption{top:12px;font-size:clamp(15px,3vw,24px)!important;letter-spacing:.08em!important;animation:none!important;text-shadow:0 2px 8px #000}
 .video-scene.youtube-background .video-sub{top:44px;font-size:9px!important;letter-spacing:.12em!important;text-shadow:0 2px 6px #000}
+
+
+/* Compact remote layout for the actual controls in this build. */
+.remote-adjust-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.remote-adjust-grid .adjust-group{grid-template-columns:1fr!important;grid-template-rows:auto 30px 30px!important;gap:4px!important;text-align:center!important}
+.remote-adjust-grid .adjust-group b{grid-column:1!important;grid-row:1!important;text-align:center!important}
+.remote-adjust-grid .adjust-group button{grid-column:1!important;grid-row:auto!important;min-height:28px!important}
+@media(max-width:560px){
+ .remote-adjust-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .remote-adjust-grid .adjust-group{grid-template-columns:1fr!important;grid-template-rows:auto 28px 28px!important;min-height:0!important;padding:5px 3px!important}
+ .remote-adjust-grid .adjust-group b{grid-column:1!important;grid-row:1!important;text-align:center!important}
+ .remote-adjust-grid .adjust-group button{grid-column:1!important;grid-row:auto!important}
+}
